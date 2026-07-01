@@ -316,7 +316,7 @@ class Game:
         self.draft_text = ""
         word_str = word_data["word"]
         is_solo = self.visibility == "solo"
-        wpm_target = 10.0 if not is_solo else 5 * streak**0.8 + 10
+        wpm_target = 10.0 if not is_solo else 5 * streak**0.6 + 5
         tl = compute_time_limit(word_str, wpm_target=wpm_target)
         self.turn_time_limit = tl
         self.word_audio_duration = self.catalog.audio_durations.get(word_str.lower(), 0.0)

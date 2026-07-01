@@ -66,4 +66,7 @@ max_blank_lines = 1
 ignore = "H014,H021,H030,H031,J004,T028"
 
 [dependency-groups]
-dev = ["djlint>=1.36.4"]
+dev = [
+    "djlint>=1.36.4",
+    "pytest>=9.0.3",
+]

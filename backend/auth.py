@@ -20,7 +20,11 @@ _ph = PasswordHasher(memory_cost=204800, time_cost=3, parallelism=4)
 
 _raw_secret = os.environ.get("AUTH_SECRET")
 if _raw_secret:
-    SECRET = bytes.fromhex(_raw_secret)
+    try:
+        SECRET = bytes.fromhex(_raw_secret)
+    except ValueError as e:
+        msg = f"AUTH_SECRET is not valid hex: {e}"
+        raise SystemExit(msg) from e
 else:
     warnings.warn(
         "AUTH_SECRET not set — sessions won't survive restarts or scale across workers. "

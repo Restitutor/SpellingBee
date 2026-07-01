@@ -16,6 +16,7 @@ from discord.ext import commands
 import backend.stats as bstats
 from backend import db
 from backend.auth import verify_discord_link_code
+from backend.game import ROOT, Catalog
 from discord_bot.cogs.colors import COLOR_LOSS, COLOR_NEUTRAL, COLOR_RECORD, COLOR_WIN
 from discord_bot.db.types import DiscordId, GuildId, NotifyTier, Username
 
@@ -193,6 +194,7 @@ class CommandsCog(commands.Cog):
     def __init__(self, bot: BotCore) -> None:
         self.bot = bot
         self._populated_guilds: set[str] = set()
+        self.catalog = Catalog.load(ROOT)
 
     #  Account groups
 
@@ -520,7 +522,7 @@ class CommandsCog(commands.Cog):
         username = await resolve_username(self.bot, interaction, user)
         if username is None:
             return
-        d = await bstats.fetch_study_plan(username)
+        d = await bstats.fetch_study_plan(username, self.catalog)
         weakest, sl, unbeaten = d["weakest_tier"], d["study"], d["unbeaten"]
         lines: list[str] = []
         if weakest:
@@ -530,7 +532,8 @@ class CommandsCog(commands.Cog):
         if sl:
             lines.append("**Most missed:**")
             for i, item in enumerate(sl[:5]):
-                lines.append(f"{i + 1}. **{item.word}** ({item.n} misses)")
+                defn = f" — {item.definition}" if item.definition else ""
+                lines.append(f"{i + 1}. **{item.word}**{defn} ({item.n} misses)")
         lines.append(f"**Unbeaten words:** {len(unbeaten)}")
         embed = discord.Embed(
             title=f"📚 {username}'s Study Plan",

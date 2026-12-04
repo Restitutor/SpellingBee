@@ -124,7 +124,7 @@ MAX_LOCAL_PLAYERS = 12
 
 # Scheduled update: before this UTC timestamp the auxiliary wordlist (if present)
 # will be used.
-UPDATE_EFFECTIVE_UTC = datetime.datetime(2026, 7, 1, 10, 0, tzinfo=datetime.UTC)
+UPDATE_EFFECTIVE_UTC = datetime.datetime(2027, 1, 1, 10, 0, tzinfo=datetime.UTC)
 
 RATE_LIMITS: dict[str, tuple[int, int]] = {
     "login": (5, 60),
